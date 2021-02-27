@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/3.1/ref/settings/
  
 from pathlib import Path
 import os
- 
+import dj_database_url
 from django.contrib.messages import constants as messages
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -47,6 +47,9 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -86,7 +89,11 @@ DATABASES = {
     }
 }
  
- 
+def new_func(DATABASES):
+    db_from_env = dj_database_url.config()
+    DATABASES['default'].update(db_from_env)
+
+new_func(DATABASES)
  
 
 # Password validation
@@ -123,7 +130,7 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/3.1/howto/st
- 
+STATIC_ROOT = os.path.join(BASE_DIR , 'staticfiles')
 STATIC_URL = '/static/'
 
  
